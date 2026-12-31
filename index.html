@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>AppPang — รับทำเว็บไซต์ ระบบจองคิว บอท LINE OA และโปรแกรม</title>
+  <meta name="description" content="AppPang (แอปปัง) รับออกแบบและพัฒนาเว็บไซต์ ระบบจองคิวออนไลน์ บอท LINE OA แก้ไข Code/Bug C# .NET, PHP, React และ Chrome Extension ประสบการณ์กว่า 9 ปี รีวิว Fastwork 4.9/5" />
+  <meta property="og:title" content="AppPang — แอปปัง ระบบเปรี้ยง" />
+  <meta property="og:description" content="รับทำเว็บไซต์ ระบบจองคิว บอท LINE OA และโปรแกรมตามสั่ง ประสบการณ์กว่า 9 ปี" />
+  <meta property="og:url" content="https://apppang.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script defer src="assets/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="app" class="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 pb-[calc(4.5rem+env(safe-area-inset-bottom))] font-sans text-slate-700 antialiased md:pb-0">
+  <!-- พื้นหลังไล่สี -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-linear-to-b from-brand-100/70 via-fuchsia-50/40 to-transparent"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-5 md:h-16">
+      <a href="#/" class="flex items-center gap-2.5">
+        <img src="assets/logo.svg" alt="AppPang logo" class="h-8 w-8 md:h-9 md:w-9" />
+        <span class="font-display text-xl font-extrabold tracking-tight text-ink">App<span class="text-gradient">Pang</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="เมนูหลัก">
+        <template x-for="(label, key) in pages" :key="key">
+          <a :href="link(key)" class="nav-link" :class="page === key && 'nav-link-active'" x-text="label"></a>
+        </template>
+      </nav>
+
+      <a href="#/contact" class="btn-primary hidden !py-2.5 md:inline-flex">ปรึกษาฟรี</a>
+
+      <button class="rounded-lg border border-slate-200 p-2 md:hidden" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="เปิดเมนู">
+        <svg x-show="!menuOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="menuOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- เมนูมือถือ -->
+    <nav x-show="menuOpen" x-cloak x-transition.opacity class="border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden">
+      <template x-for="(label, key) in pages" :key="key">
+        <a :href="link(key)" class="nav-link block !py-3 text-base" :class="page === key && 'nav-link-active'" x-text="label"></a>
+      </template>
+      <a href="#/contact" class="btn-primary mt-3 w-full">ปรึกษาฟรี</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-5 md:py-16">
+
+    <!-- ================= หน้าแรก ================= -->
+    <section x-show="page === 'home'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="grid items-center gap-8 md:gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> พร้อมรับงานใหม่
+          </span>
+          <h1 class="mt-5 text-[1.75rem] leading-tight font-bold tracking-tight text-ink sm:text-4xl md:text-5xl">
+            แอปปัง <span class="text-gradient">ระบบเปรี้ยง</span><br />
+            ทำเว็บและโปรแกรมที่ใช้งานได้จริง
+          </h1>
+          <p class="mt-4 max-w-xl text-base text-slate-600 md:mt-5 md:text-lg">
+            รับออกแบบและพัฒนาเว็บไซต์ ระบบจองคิวออนไลน์ บอท LINE OA แก้บั๊กระบบเดิม และ Chrome Extension
+            โดยนักพัฒนาประสบการณ์กว่า 9 ปี คุยง่าย อธิบายเป็นภาษาคน
+          </p>
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap md:mt-8">
+            <a href="#/contact" class="btn-primary">ปรึกษาโปรเจกต์ฟรี →</a>
+            <a href="#/portfolio" class="btn-outline">ดูผลงาน</a>
+          </div>
+        </div>
+
+        <!-- การ์ดสถิติ -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <template x-for="s in stats" :key="s.label">
+            <div class="card !p-4 text-center sm:!p-6">
+              <div class="font-display text-2xl font-extrabold text-gradient sm:text-3xl" x-text="s.value"></div>
+              <div class="mt-1 text-xs text-slate-500 sm:text-sm" x-text="s.label"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- องค์กรที่เคยร่วมงาน -->
+      <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-5 text-center md:mt-16 md:p-6">
+        <p class="text-sm text-slate-500">เคยร่วมพัฒนาระบบให้องค์กรชั้นนำและหน่วยงานรัฐ</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2">
+          <template x-for="o in orgs" :key="o">
+            <span class="rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-600 sm:text-sm" x-text="o"></span>
+          </template>
+        </div>
+      </div>
+
+      <!-- ทางลัดไปหน้าอื่น -->
+      <div class="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
+        <a href="#/services" class="card group">
+          <div class="text-3xl">🛠️</div>
+          <h3 class="mt-3 text-lg font-semibold text-ink">บริการของเรา</h3>
+          <p class="mt-1 text-sm text-slate-500">ระบบจองคิว + LINE OA, แก้บั๊ก, เว็บแอปตามสั่ง, Chrome Extension</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition">ดูบริการ →</span>
+        </a>
+        <a href="#/products" class="card group">
+          <div class="text-3xl">🚀</div>
+          <h3 class="mt-3 text-lg font-semibold text-ink">สินค้าพร้อมใช้</h3>
+          <p class="mt-1 text-sm text-slate-500">ระบบจองคิวร้านสปา และแอปแปลซับเกม + พากย์ไทย</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition">ดูสินค้า →</span>
+        </a>
+        <a href="#/about" class="card group">
+          <div class="text-3xl">⭐</div>
+          <h3 class="mt-3 text-lg font-semibold text-ink">รีวิวจากลูกค้า</h3>
+          <p class="mt-1 text-sm text-slate-500">"พูดภาษาโปรแกรมเมอร์ให้เป็นภาษาคนได้ดีมาก"</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-brand-600 group-hover:translate-x-1 transition">อ่านรีวิว →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= บริการ ================= -->
+    <section x-show="page === 'services'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Services</p>
+        <h1 class="page-title">บริการของ AppPang</h1>
+        <p class="mt-3 text-slate-500">ตั้งแต่แก้บั๊กด่วน ไปจนถึงระบบจองคิวพร้อมบอท LINE OA</p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5">
+        <template x-for="s in services" :key="s.title">
+          <article class="card relative flex flex-col" :class="s.featured && 'border-brand-500/50 ring-4 ring-brand-100'">
+            <span x-show="s.featured" class="absolute top-5 right-5 rounded-full bg-pang-500/10 px-3 py-1 text-xs font-semibold text-pang-500">ยอดนิยม</span>
+            <div class="text-3xl" x-text="s.icon"></div>
+            <h3 class="mt-3 pr-16 text-lg font-semibold text-ink" x-text="s.title"></h3>
+            <p class="mt-2 text-sm text-slate-500" x-text="s.desc"></p>
+            <ul class="mt-4 space-y-1.5 text-sm">
+              <template x-for="p in s.points" :key="p">
+                <li class="flex gap-2"><span class="font-bold text-brand-600">✓</span><span x-text="p"></span></li>
+              </template>
+            </ul>
+            <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+              <div>
+                <div class="text-xs text-slate-400" x-text="s.priceLabel"></div>
+                <div class="text-lg font-bold text-ink" x-text="s.price"></div>
+              </div>
+              <button class="btn-outline !py-2" @click="inquire(s.title)">สอบถาม</button>
+            </div>
+          </article>
+        </template>
+      </div>
+
+      <h2 class="mt-12 text-xl font-bold text-ink md:mt-16 md:text-2xl">ขั้นตอนการทำงาน</h2>
+      <div class="mt-5 grid grid-cols-2 gap-3 md:mt-6 md:gap-5 lg:grid-cols-4">
+        <template x-for="(step, i) in process" :key="step.title">
+          <div class="card !p-4 sm:!p-6">
+            <div class="font-display text-xl font-extrabold text-gradient sm:text-2xl" x-text="String(i + 1).padStart(2, '0')"></div>
+            <h3 class="mt-2 text-sm font-semibold text-ink sm:text-base" x-text="step.title"></h3>
+            <p class="mt-1 text-xs text-slate-500 sm:text-sm" x-text="step.desc"></p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ================= สินค้า ================= -->
+    <section x-show="page === 'products'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Powered by AppPang</p>
+        <h1 class="page-title">สินค้าและระบบพร้อมใช้</h1>
+        <p class="mt-3 text-slate-500">ผลิตภัณฑ์ที่เราพัฒนาเองและใช้งานจริง</p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
+        <template x-for="p in products" :key="p.title">
+          <article class="card flex flex-col !p-5 sm:!p-8">
+            <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold" :class="p.tone" x-text="p.tag"></span>
+            <h3 class="mt-4 text-xl font-bold text-ink" x-text="p.title"></h3>
+            <p class="mt-3 text-slate-600" x-text="p.desc"></p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <template x-for="c in p.chips" :key="c"><span class="chip" x-text="c"></span></template>
+            </div>
+            <div class="mt-auto pt-6">
+              <button class="btn-primary w-full sm:w-auto" @click="inquire(p.title.includes('สปา') ? serviceOptions[0] : serviceOptions[4])" x-text="p.cta"></button>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- ================= ผลงาน ================= -->
+    <section x-show="page === 'portfolio'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="page-title">ผลงานที่ผ่านมา</h1>
+        <p class="mt-3 text-slate-500">ทั้งระบบองค์กรขนาดใหญ่ หน่วยงานรัฐ และระบบเฉพาะทางสำหรับลูกค้า</p>
+      </div>
+
+      <div class="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 md:mt-8" role="tablist">
+        <template x-for="f in filters" :key="f.key">
+          <button role="tab" :aria-selected="filter === f.key" @click="filter = f.key"
+            class="shrink-0 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition"
+            :class="filter === f.key ? 'border-transparent bg-ink text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-brand-500'">
+            <span x-text="f.label"></span> <span class="opacity-60" x-text="'(' + countOf(f.key) + ')'"></span>
+          </button>
+        </template>
+      </div>
+
+      <div class="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
+        <template x-for="p in filteredPortfolio" :key="p.title">
+          <article class="card">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-md bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700" x-text="p.org"></span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-ink" x-text="p.title"></h3>
+            <p class="mt-2 text-sm text-slate-500" x-text="p.desc"></p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <template x-for="t in p.tech" :key="t"><span class="chip" x-text="t"></span></template>
+            </div>
+          </article>
+        </template>
+      </div>
+
+      <div class="mt-10 text-center">
+        <a :href="contact.sway" target="_blank" rel="noopener" class="btn-outline w-full sm:w-auto">ดู Portfolio ฉบับเต็มบน Sway ↗</a>
+      </div>
+    </section>
+
+    <!-- ================= เกี่ยวกับเรา ================= -->
+    <section x-show="page === 'about'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="max-w-2xl">
+        <p class="eyebrow">About</p>
+        <h1 class="page-title">เกี่ยวกับ AppPang</h1>
+        <p class="mt-3 text-slate-500">
+          ก่อตั้งโดย <strong class="text-ink">Sumatee Suwanmek</strong> นักพัฒนา C#.NET และ Full-Stack
+          ทำงานกับระบบองค์กรมาตั้งแต่ปี 2016 และรับงานฟรีแลนซ์บน Fastwork
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-8 md:mt-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <!-- Timeline -->
+        <div>
+          <h2 class="text-xl font-bold text-ink">ประสบการณ์ทำงาน</h2>
+          <ol class="mt-5 space-y-5 border-l-2 border-brand-100 pl-6">
+            <template x-for="t in timeline" :key="t.date">
+              <li class="relative">
+                <span class="absolute top-1.5 -left-[31px] h-3.5 w-3.5 rounded-full bg-linear-to-r from-brand-600 to-pang-500 ring-4 ring-slate-50"></span>
+                <div class="text-xs font-semibold text-brand-600" x-text="t.date"></div>
+                <h3 class="mt-0.5 font-semibold text-ink" x-text="t.role"></h3>
+                <div class="text-sm text-slate-500" x-text="t.company"></div>
+                <p class="mt-1 text-sm" x-text="t.desc"></p>
+              </li>
+            </template>
+          </ol>
+        </div>
+
+        <!-- Stack -->
+        <div class="card hover:translate-y-0">
+          <h2 class="text-xl font-bold text-ink">เครื่องมือที่ถนัด</h2>
+          <template x-for="g in stack" :key="g.group">
+            <div class="mt-5">
+              <h3 class="text-xs font-bold tracking-wider text-slate-400 uppercase" x-text="g.group"></h3>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <template x-for="i in g.items" :key="i"><span class="chip" x-text="i"></span></template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="mt-12 flex flex-wrap items-end justify-between gap-4 md:mt-16">
+        <div>
+          <h2 class="text-2xl font-bold text-ink">รีวิวจากผู้ว่าจ้างจริง</h2>
+          <p class="mt-1 text-slate-500">คะแนนเฉลี่ย 4.9 / 5 จาก 49 รีวิวบน Fastwork</p>
+        </div>
+        <a :href="contact.fastwork" target="_blank" rel="noopener" class="btn-outline w-full sm:w-auto">อ่านรีวิวทั้งหมด ↗</a>
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+        <template x-for="r in reviews" :key="r.text">
+          <blockquote class="card flex flex-col">
+            <div class="text-amber-400">★★★★★</div>
+            <p class="mt-3 flex-1 text-slate-600" x-text="'“' + r.text + '”'"></p>
+            <footer class="mt-4 text-sm text-slate-400" x-text="'— ' + r.by"></footer>
+          </blockquote>
+        </template>
+      </div>
+    </section>
+
+    <!-- ================= ติดต่อ ================= -->
+    <section x-show="page === 'contact'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Contact</p>
+        <h1 class="page-title">คุยโปรเจกต์กับเรา</h1>
+        <p class="mt-3 text-slate-500">ปรึกษาเบื้องต้นฟรี ประเมินราคาตรงไปตรงมา ทำไม่ได้ไม่คิดเงิน</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:mt-10 md:gap-8 lg:grid-cols-2">
+        <div class="space-y-3">
+          <a :href="'tel:' + contact.phone.replaceAll('-', '')" class="card flex items-center gap-4 !p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">📞</span>
+            <div><div class="text-xs text-slate-400">โทรศัพท์</div><div class="font-semibold text-ink" x-text="contact.phone"></div></div>
+          </a>
+          <a :href="'mailto:' + contact.email" class="card flex items-center gap-4 !p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">✉️</span>
+            <div><div class="text-xs text-slate-400">อีเมล</div><div class="font-semibold text-ink" x-text="contact.email"></div></div>
+          </a>
+          <a :href="contact.facebook" target="_blank" rel="noopener" class="card flex items-center gap-4 !p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">📘</span>
+            <div><div class="text-xs text-slate-400">Facebook Page</div><div class="font-semibold text-ink">AppPang</div></div>
+          </a>
+          <a :href="contact.fastwork" target="_blank" rel="noopener" class="card flex items-center gap-4 !p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">⚡</span>
+            <div class="min-w-0"><div class="text-xs text-slate-400">จ้างผ่าน Fastwork</div><div class="truncate font-semibold text-ink">fastwork.co/user/gamebye</div></div>
+          </a>
+          <div class="flex items-center gap-4 rounded-2xl border border-dashed border-slate-200 p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-slate-100 text-xl">📍</span>
+            <div><div class="text-xs text-slate-400">พื้นที่ให้บริการ</div><div class="font-semibold text-ink">ปากเกร็ด นนทบุรี • รับงานออนไลน์ทั่วประเทศ</div></div>
+          </div>
+        </div>
+
+        <form class="card !p-5 hover:translate-y-0 sm:!p-7" @submit.prevent="sendEmail()">
+          <h2 class="text-lg font-bold text-ink">ส่งรายละเอียดงาน</h2>
+          <p class="mt-1 text-sm text-slate-500">ส่งทางอีเมล หรือคัดลอกไปวางในแชทเพจ Facebook</p>
+
+          <label class="mt-5 block text-sm font-medium text-slate-600" for="f-service">บริการที่สนใจ</label>
+          <select id="f-service" class="field mt-1.5" x-model="form.service">
+            <template x-for="o in serviceOptions" :key="o"><option :value="o" x-text="o"></option></template>
+          </select>
+
+          <label class="mt-4 block text-sm font-medium text-slate-600" for="f-name">ชื่อ / ร้าน / บริษัท</label>
+          <input id="f-name" class="field mt-1.5" x-model="form.name" placeholder="เช่น คุณเอ / ร้านสปา..." required />
+
+          <label class="mt-4 block text-sm font-medium text-slate-600" for="f-details">รายละเอียดงาน</label>
+          <textarea id="f-details" class="field mt-1.5" rows="4" x-model="form.details" placeholder="อยากทำระบบอะไร หรือเจอปัญหาตรงไหน..." required></textarea>
+
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+            <button type="submit" class="btn-primary">ส่งทางอีเมล</button>
+            <button type="button" class="btn-outline" @click="copyBrief()">คัดลอกไปวางในแชท</button>
+          </div>
+          <p class="mt-3 min-h-5 text-sm text-emerald-600" x-text="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-slate-500 sm:flex-row sm:px-5 sm:text-left">
+      <div class="flex items-center gap-2">
+        <img src="assets/logo.svg" alt="" class="h-6 w-6" />
+        <span>© <span x-text="year"></span> AppPang • แอปปัง ระบบเปรี้ยง</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a :href="contact.fastwork" target="_blank" rel="noopener" class="hover:text-brand-600">Fastwork</a>
+        <a :href="contact.sway" target="_blank" rel="noopener" class="hover:text-brand-600">Resume</a>
+        <a href="privacy.html" class="hover:text-brand-600">นโยบายความเป็นส่วนตัว</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== แถบเมนูล่างสำหรับมือถือ (เหมือนแอป) ===== -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" aria-label="เมนูมือถือ">
+    <div class="grid grid-cols-5">
+      <template x-for="t in tabs" :key="t.key">
+        <a :href="link(t.key)" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition"
+          :class="page === t.key ? 'text-brand-600' : 'text-slate-400'">
+          <span class="grid h-7 w-12 place-items-center rounded-full text-lg transition" :class="page === t.key && 'bg-brand-50'" x-text="t.icon"></span>
+          <span x-text="t.label"></span>
+        </a>
+      </template>
+    </div>
+  </nav>
+</body>
+</html>
