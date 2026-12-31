@@ -2,6 +2,19 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/((?!_vercel/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "apppang.vercel.app"
+        }
+      ],
+      "destination": "https://www.apppang.com/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)\\.(png|jpg|jpeg|webp|ico)",

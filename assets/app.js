@@ -1,11 +1,11 @@
 // AppPang — Single Page App (Alpine.js + hash routing: เปลี่ยนหน้าโดยไม่รีเฟรช)
 
 const CONTACT = {
-  email: "game-16@hotmail.com",
+  email: "sumatee.suwanmek@gmail.com",
   phone: "087-355-8981",
   fastwork: "https://fastwork.co/user/gamebye",
   fastworkService: "https://fastwork.co/user/gamebye/web-development-55690025",
-  facebook: "https://www.facebook.com/", // TODO: ใส่ลิงก์เพจ Facebook จริง
+  facebook: "https://www.facebook.com/AppPangCom/",
 };
 
 const PAGES = {
