@@ -5,7 +5,6 @@ const CONTACT = {
   phone: "087-355-8981",
   fastwork: "https://fastwork.co/user/gamebye",
   fastworkService: "https://fastwork.co/user/gamebye/web-development-55690025",
-  sway: "https://sway.cloud.microsoft/ggJOAo8jtaqM6tHz?ref=Link",
   facebook: "https://www.facebook.com/", // TODO: ใส่ลิงก์เพจ Facebook จริง
 };
 
@@ -60,9 +59,9 @@ document.addEventListener("alpine:init", () => {
       { value: "38", label: "ครั้งที่ลูกค้ากลับมาจ้างซ้ำ" },
     ],
 
-    orgs: [
-      "Toyota Leasing", "SCG", "PEA การไฟฟ้าส่วนภูมิภาค", "กรมทรัพย์สินทางปัญญา",
-      "กระทรวงการท่องเที่ยวและกีฬา", "รพ.พญาไท 2", "TOPS Supermarket", "SCIeco",
+    highlights: [
+      "C# .NET Core", "PHP / Laravel", "React / Angular / Vue", "LINE OA Bot",
+      "Chrome Extension", "Google Apps Script", "MSSQL / PostgreSQL", "Firebase",
     ],
 
     services: [
@@ -119,19 +118,14 @@ document.addEventListener("alpine:init", () => {
     filter: "all",
     filters: [
       { key: "all", label: "ทั้งหมด" },
-      { key: "enterprise", label: "องค์กร & ภาครัฐ" },
       { key: "sme", label: "SME & สินค้า AppPang" },
-      { key: "tools", label: "ระบบเฉพาะทาง" },
+      { key: "tools", label: "ระบบเฉพาะทาง (Fastwork)" },
     ],
     portfolio: [
-      { cat: "enterprise", org: "PEA การไฟฟ้าส่วนภูมิภาค", title: "PEA Net Zero (Co-Creation)", desc: "ระบบตรวจสอบการใช้พลังงานของหน่วยงานรัฐทั่วประเทศ ดึงข้อมูลจากอุปกรณ์ IoT จำนวนมากมาเก็บที่ศูนย์กลาง และแสดงรายงานเป็นกราฟ", tech: ["C# .NET", "ASP.NET MVC", "Angular", "MSSQL"] },
-      { cat: "enterprise", org: "กรมทรัพย์สินทางปัญญา (DIP)", title: "DIP e-Trademark", desc: "ระบบจดทะเบียนเครื่องหมายการค้าออนไลน์ รองรับผู้ใช้จำนวนมาก Workflow เอกสารซับซ้อน เชื่อมระบบชำระเงินและระบบแปลภาษา", tech: ["C# .NET", "Angular", "MSSQL", "Oracle"] },
-      { cat: "enterprise", org: "SCG ปูนซิเมนต์ไทย", title: "SCG e-Ordering & BackOffice", desc: "ระบบสั่งซื้อสินค้าออนไลน์สำหรับร้านตัวแทนและฝ่ายขาย พร้อมหลังบ้านเชื่อมต่อ SAP HANA 4", tech: ["C# .NET", "Angular", "MSSQL", "SAP HANA"] },
-      { cat: "enterprise", org: "กระทรวงการท่องเที่ยวและกีฬา", title: "MOTS Single Sign-On", desc: "พอร์ทัลล็อกอินครั้งเดียวเข้าได้ทุกระบบสำหรับเจ้าหน้าที่ พร้อมแชทส่วนตัวและแชทกลุ่มภายในองค์กร", tech: ["C# .NET", "Vue.js", "TypeScript", "MSSQL"] },
-      { cat: "sme", org: "AppPang • ใช้งานจริง", title: "ระบบจองคิวร้านสปา + LINE OA", desc: "จองคิวผ่านมือถือ เลือกคอร์สและเวลาได้ บอท LINE OA ยืนยันและเตือนคิวทั้งร้านและลูกค้า", tech: ["Web App", "LINE OA", "Booking"] },
-      { cat: "sme", org: "AppPang • สินค้า", title: "แอปแปลซับเกม + พากย์ไทย", desc: "Chrome Extension แปลซับภาษาอังกฤษในเกมเป็นไทยแบบเรียลไทม์ พร้อมเสียงพากย์ไทย", tech: ["Chrome Extension", "Translation API", "TTS"] },
-      { cat: "tools", org: "ผลงานบน Fastwork", title: "ระบบสินค้าบน Google Sheets", desc: "เว็บแอปจัดการสต็อกที่เก็บข้อมูลบน Google Sheets / Drive ผ่าน Google Apps Script ไม่มีค่าเช่า Server รายเดือน", tech: ["Apps Script", "Google Sheets", "JavaScript"] },
-      { cat: "tools", org: "ผลงานบน Fastwork", title: "โปรแกรมสร้างรายงาน Excel & Dashboard", desc: "โปรแกรม Windows จัดเรียงไฟล์ Excel เป็นรายงานใหม่อัตโนมัติ และ Dashboard แสดงกราฟและแผนที่ด้วย Angular + Firestore", tech: ["C# .NET", "Excel", "Angular", "Firestore"] },
+      { cat: "sme", org: "AppPang • ใช้งานจริง", title: "ระบบจองคิวร้านสปา + LINE OA", desc: "พัฒนาและใช้งานจริงกับธุรกิจร้านสปา จองคิวผ่านมือถือ เลือกคอร์สและเวลาได้เอง พร้อมบอท LINE OA ยืนยันและเตือนคิวทั้งร้านและลูกค้า", tech: ["Web App", "LINE OA Bot", "Booking System", "PostgreSQL"] },
+      { cat: "sme", org: "AppPang • สินค้า", title: "แอปแปลซับเกม + พากย์ไทย", desc: "Chrome Extension แปลซับไตเติลภาษาอังกฤษในเกมเป็นภาษาไทยแบบเรียลไทม์ พร้อมเสียงพากย์ภาษาไทย พัฒนาโดย AppPang", tech: ["Chrome Extension", "JavaScript", "Translation API", "Thai TTS"] },
+      { cat: "tools", org: "ผลงานบน Fastwork", title: "ระบบจัดการสินค้าบน Google Sheets", desc: "เว็บแอปจัดการสต็อกและข้อมูลสินค้าที่เก็บข้อมูลบน Google Sheets & Google Drive ผ่าน Google Apps Script ใช้งานได้โดยไม่มีค่าเช่า Server รายเดือน", tech: ["Google Apps Script", "Google Sheets", "HTML5 / CSS3", "JavaScript"] },
+      { cat: "tools", org: "ผลงานบน Fastwork", title: "โปรแกรมสร้างรายงาน Excel & Web Dashboard", desc: "โปรแกรม Windows (GenerateExcel) นำเข้าไฟล์ Excel ดิบแล้วจัดเรียงสร้างรายงานใหม่อัตโนมัติ และ Web Analytics Dashboard ด้วย Angular + Cloud Firestore", tech: ["C# .NET", "Windows App", "Excel Automation", "Angular", "Firestore"] },
     ],
     get filteredPortfolio() {
       return this.filter === "all" ? this.portfolio : this.portfolio.filter((p) => p.cat === this.filter);
@@ -141,15 +135,15 @@ document.addEventListener("alpine:init", () => {
     },
 
     timeline: [
-      { date: "ก.ค. 2024 – ปัจจุบัน", role: "System Developer (Core Insurance)", company: "Aware Outsourcing Services • ประจำที่ Toyota Leasing", desc: "พัฒนาระบบหลักด้านประกันภัยให้องค์กรลีสซิ่งขนาดใหญ่" },
-      { date: "ม.ค. 2019 – มิ.ย. 2024", role: "C#.NET Programmer", company: "Goconnext Co., Ltd.", desc: "พัฒนา SCG e-Ordering, DIP e-Trademark, PEA Net Zero และ MOTS Single Sign-On" },
-      { date: "พ.ย. 2016 – ธ.ค. 2018", role: "PHP Programmer", company: "Ibusiness Co., Ltd.", desc: "ระบบนัดหมายแพทย์ รพ.พญาไท 2, ระบบจัดการกากอุตสาหกรรม SCIeco, ระบบสนับสนุนการขาย TOPS" },
+      { date: "2020 – ปัจจุบัน", role: "Founder & Freelance Developer (AppPang / Fastwork)", company: "รับออกแบบและพัฒนาโปรแกรมอิสระ", desc: "พัฒนาระบบจองคิวออนไลน์ บอท LINE OA, Chrome Extension, แก้ไข Code/Bug และระบบงานเฉพาะทางให้ลูกค้ากว่า 65 ออเดอร์ (คะแนนรีวิว 4.9/5)" },
+      { date: "2019 – ปัจจุบัน", role: "Senior C#.NET & Full-Stack Developer", company: "ประสบการณ์สาย Software House & Enterprise", desc: "เชี่ยวชาญการพัฒนาเว็บแอปพลิเคชันขนาดใหญ่ด้วย C# .NET Core, ASP.NET MVC, Angular, Vue และ Microsoft SQL Server" },
+      { date: "2016 – 2018", role: "PHP & Web Application Developer", company: "ประสบการณ์พัฒนาเว็บและระบบหลังบ้าน", desc: "พัฒนาเว็บไซต์ ระบบนัดหมาย ระบบจัดการข้อมูล และระบบสนับสนุนธุรกิจด้วย PHP และฐานข้อมูลเชิงสัมพันธ์" },
     ],
 
     stack: [
       { group: "Backend", items: ["C# .NET Core", "ASP.NET MVC", "VB.NET", "PHP / Laravel", "Google Apps Script"] },
       { group: "Frontend", items: ["Angular", "React", "Vue.js", "TypeScript", "jQuery", "Bootstrap", "Kendo UI", "Chrome Extension"] },
-      { group: "Database & Integration", items: ["MSSQL", "Oracle", "PostgreSQL", "MySQL", "Firebase", "LINE OA", "SAP HANA"] },
+      { group: "Database & Integration", items: ["MSSQL", "Oracle", "PostgreSQL", "MySQL", "Firebase", "LINE OA Bot"] },
     ],
 
     reviews: [

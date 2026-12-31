@@ -1,15 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="0.55" stop-color="#d946ef"/>
-      <stop offset="1" stop-color="#f97316"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <!-- ตัว A + P สไตล์ <> -->
-  <path d="M20 44 L28 20 H33 L41 44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24 35 H37" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <!-- ประกาย "ปัง" -->
-  <path d="M48 12 L50 18 L56 20 L50 22 L48 28 L46 22 L40 20 L46 18 Z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="26" fill="#E11D48"/>
+  <path d="M22 90 L44 30 H56 V90 H44 V56 L33 90 Z" fill="#FFFFFF"/>
+  <path d="M56 30 H78 C91 30 98 38 98 49 C98 60 91 68 78 68 H68 V90 H56 V30 Z M68 41 V57 H77 C83 57 86 54 86 49 C86 44 83 41 77 41 H68 Z" fill="#111827"/>
 </svg>
