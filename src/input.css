@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* ไม่ต้องสแกนเว็บเก่า */
-@source not "../_archive-devd";
+/* ไม่ต้องสแกน node_modules */
 @source not "../node_modules";
 
 @theme {
